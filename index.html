@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para una de las personas que mas me a apoyado en mi vida</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="flores"></div>
+
+  <!-- Pantalla inicial -->
+  <div id="inicio">
+    <h1>Para conmemmorar un año mas de una gran hermana ❤️</h1>
+    <p>si estas lista para tu regalo haz click aqui 💘</p>
+    <button id="btnSorpresa">Entrar a la sorpresa</button>
+  </div>
+
+  <!-- Contenedor de la galería (oculto al inicio) -->
+  <div id="galeria" style="display:none;">
+    <h1> 🌹</h1>
+    <div id="botones">puedes pulsar cualquier numero y tambien donde dice mensagito varias veces para mas palabras ❤️</p></div>
+    <img id="imagen" src="" alt="Foto especial">
+    <p id="mensaje">puedes pulsar cualquier numero y tambien donde dice mensagito varias veces para mas palabras  ❤️</p>
+
+    <!-- Botón secreto -->
+    <button id="btnSecreto">💌 mensagito </button>
+    <p id="mensajeSecreto" style="display:none;"></p>
+  </div>
+
+  <!-- Contenedor para animación final -->
+  <div id="animacion"></div>
+
+  <!-- Música -->
+  <audio id="player" autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+  <script>
+    // Botón para mostrar la galería
+    document.getElementById("btnSorpresa").addEventListener("click", () => {
+      document.getElementById("inicio").style.display = "none";
+      document.getElementById("galeria").style.display = "block";
+      mostrarFoto(0); // mostrar la primera foto
+    });
+
+    // Forzar música si el navegador la bloquea
+    document.addEventListener("click", () => {
+      const audio = document.getElementById("player");
+      if (audio.paused) {
+        audio.play().catch(() => {});
+      }
+    }, { once: true });
+  </script>
+</body>
+</html>
